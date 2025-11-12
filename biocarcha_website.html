@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioCarchá - Q'e Sa'r - Vida Nueva para Tu Siembra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: #f4a722;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #f4a722;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.9) 0%, rgba(74, 124, 44, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a7c2c" width="1200" height="600"/><path fill="%232d5016" opacity="0.3" d="M0 300 Q300 200 600 300 T1200 300 V600 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #f4a722;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            background: #f4a722;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(244, 167, 34, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #d89519;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 167, 34, 0.6);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #fff5e6 0%, #ffffff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2d5016;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #f4a722;
+            border-radius: 2px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #f4a722;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, #4a7c2c 0%, #2d5016 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .product-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-body {
+            padding: 2rem;
+        }
+
+        .product-body ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-body li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .product-body li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a7c2c;
+            font-weight: bold;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c2c 100%);
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: #4a7c2c;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card a {
+            color: #4a7c2c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: #f4a722;
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🌱</div>
+                BioCarchá
+            </div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#problema">Problema</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>BioCarchá</h1>
+            <div class="subtitle">Q'e Sa'r</div>
+            <p>Vida Nueva para Tu Siembra</p>
+            <p>Biofertilizantes y biopesticidas para una agricultura sostenible en San Pedro Carchá</p>
+            <a href="#productos" class="cta-button">Conoce Nuestros Productos</a>
+        </div>
+    </section>
+
+    <section id="problema" class="problem-section">
+        <div class="container">
+            <h2 class="section-title">El Problema que Enfrentamos</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; color: #555;">
+                En San Pedro Carchá, el uso inadecuado de agroquímicos está afectando la salud de nuestras familias, 
+                contaminando el agua y empobreciendo la tierra.
+            </p>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">🤒</div>
+                    <h3>Riesgo para la Salud</h3>
+                    <p>Intoxicaciones agudas y crónicas en agricultores y sus familias. Enfermedades respiratorias, 
+                    dermatológicas y mayor riesgo de cáncer.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💧</div>
+                    <h3>Contaminación del Agua</h3>
+                    <p>Residuos de pesticidas en fuentes de agua superando límites permisibles. Afectación directa 
+                    a comunidades que dependen de estas fuentes.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🌍</div>
+                    <h3>Degradación del Suelo</h3>
+                    <p>Pérdida de fertilidad a largo plazo y alteración de microorganismos beneficiosos. 
+                    Compromiso de la capacidad productiva de la tierra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Solución: Productos BioCarchá</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem; color: #555;">
+                Alternativas naturales, efectivas y seguras producidas en tu comunidad
+            </p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>🌾 BioCarchá Bokashi</h3>
+                        <p>Fertilizante Fermentado</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Presentaciones: 25 kg, 50 kg</li>
+                            <li>Ideal para cardamomo</li>
+                            <li>Fertilización de base</li>
+                            <li>Mejora estructura del suelo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>💧 BioCarchá Líquido</h3>
+                        <p>Fertilizante Foliar</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Presentaciones: 1L, 5L, 20L</li>
+                            <li>Aspersión foliar</li>
+                            <li>Aplicación quincenal</li>
+                            <li>Resultados visibles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>🛡️ BioCarchá Protector</h3>
+                        <p>Insecticida Botánico</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Extractos de nim, chile, ajo</li>
+                            <li>Presentaciones: 1L, 5L</li>
+                            <li>Control natural de plagas</li>
+                            <li>Seguro para el ambiente</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>🍄 BioCarchá Fungi-Control</h3>
+                        <p>Control de Hongos</p>
+                    </div>
+                    <div class="product-body">
+                        <ul>
+                            <li>Trichoderma harzianum</li>
+                            <li>Presentaciones: 100g, 500g</li>
+                            <li>Prevención de enfermedades</li>
+                            <li>Mejora salud de las plantas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="benefits-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">¿Por Qué Elegir BioCarchá?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">❤️</div>
+                    <h3>Seguro para Tu Salud</h3>
+                    <p>Sin riesgos de intoxicación para ti y tu familia</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌊</div>
+                    <h3>Protege el Agua</h3>
+                    <p>No contamina fuentes de agua ni acuíferos</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌱</div>
+                    <h3>Mejora el Suelo</h3>
+                    <p>Regenera y mantiene la fertilidad de la tierra</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Precio Accesible</h3>
+                    <p>20-30% más económico que agroquímicos</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏘️</div>
+                    <h3>Producción Local</h3>
+                    <p>Hecho en tu comunidad, para tu comunidad</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌟</div>
+                    <h3>Calidad Superior</h3>
+                    <p>Mejora la calidad de tu cosecha</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem; color: #555;">
+                Estamos aquí para apoyarte en tu transición hacia una agricultura sostenible
+            </p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Teléfono/WhatsApp</h3>
+                    <a href="tel:+50284252588">8425-2588</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Correo Electrónico</h3>
+                    <a href="mailto:info@biocarcha.gt">info@biocarcha.gt</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Facebook</h3>
+                    <a href="#">BioCarchá San Pedro Carchá</a>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px;">
+                <h3 style="color: #2d5016; margin-bottom: 1rem;">📍 Puntos de Venta</h3>
+                <p style="color: #555;">Centro San Pedro Carchá y comunidades asociadas</p>
+                <p style="color: #555; margin-top: 1rem;"><strong>Horarios:</strong> Lunes a Sábado, 8:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>BioCarchá</strong> - Producido por tu comunidad, para tu comunidad</p>
+        <p>Agricultura saludable para San Pedro Carchá, Alta Verapaz</p>
+        <div class="footer-links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Preguntas Frecuentes</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">© 2025 BioCarchá. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
